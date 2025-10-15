@@ -1,0 +1,865 @@
+/* Reset */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: "Poppins", sans-serif;
+  background: #0b0b0b;
+  color: #fff;
+  line-height: 1.6;
+}
+
+/* Navbar */
+.navbar { background: #000; padding: 1rem 0; }
+.nav-content { display: flex; justify-content: space-between; align-items: center; width: 90%; margin: auto; }
+.logo { font-size: 1.5rem; color: #00bcd4; }
+.nav-links { list-style: none; display: flex; gap: 1.5rem; }
+.nav-links li { cursor: pointer; }
+.lang-btn { background: none; border: 1px solid #00bcd4; color: #00bcd4; padding: 0.5rem 1rem; border-radius: 5px; }
+
+
+/* ------------------------------------- */
+/* Hero Section */
+/* ------------------------------------- */
+
+/* Central container for content width */
+.container { 
+    width: 90%; 
+    margin: auto; 
+}
+
+.hero {
+  min-height: 550px; 
+  height: 60vh; 
+  
+  background: url('/hero.jpg') center/cover no-repeat; 
+  position: relative;
+  color: #fff;
+}
+
+.overlay {
+  background: rgba(0,0,0,0.6);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  
+  /* Layout for headline and button (Middle-Left Alignment) */
+  display: flex;
+  flex-direction: column; 
+  justify-content: center; /* Vertically centered */
+  align-items: flex-start; /* Aligned left */
+  padding-left: 5%; 
+}
+
+.hero-content { 
+    text-align: left; 
+    z-index: 2; 
+}
+.hero-content h1 { 
+    font-size: 2.8rem; 
+    margin-bottom: 1.5rem; 
+    max-width: 600px;
+}
+.btn-primary {
+  background: #00bcd4;
+  border: none;
+  padding: 0.7rem 1.5rem;
+  color: #fff;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* ------------------------------------- */
+/* Breadcrumb Space */
+/* ------------------------------------- */
+
+.breadcrumb-space {
+    background: #0b0b0b; 
+    color: #ccc;
+    padding: 1.5rem 0; 
+    border-bottom: 1px solid #222; 
+}
+
+.breadcrumb-space .container {
+    padding: 0; 
+}
+
+.breadcrumb-space a,
+.breadcrumb-space span.active {
+    font-size: 0.9rem;
+}
+
+.breadcrumb-space a {
+    color: #bdbdbd;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.breadcrumb-space a:hover {
+    color: #00bcd4;
+}
+
+.breadcrumb-space span.separator {
+    margin: 0 0.5rem;
+    color: #555;
+}
+
+.breadcrumb-space span.active {
+    color: #00bcd4;
+    font-weight: 600;
+}
+
+
+/* ------------------------------------- */
+/* Sub-Navigation (Title + Tabs) Area - UPDATED FOR LEFT ALIGNMENT */
+/* ------------------------------------- */
+
+.hero-sub-nav {
+    background: #111; 
+    border-bottom: 1px solid #222;
+    padding: 0; 
+    margin-top: 0; 
+}
+
+.sub-nav-header {
+    display: flex;
+    /* Stack items vertically */
+    flex-direction: column; 
+    /* FIX: Align the Title and Tabs list to the LEFT edge of the container */
+    align-items: flex-start; 
+}
+
+.sub-nav-title {
+    color: #ccc;
+    font-size: 1.1rem; 
+    font-weight: 600; 
+    padding-top: 1rem; 
+    padding-bottom: 0.5rem; 
+    margin-bottom: 0.5rem; 
+    white-space: nowrap; 
+}
+
+/* Section Tabs Styling (Overview | Features | etc.) */
+.section-tabs {
+    margin-top: 0; 
+}
+.section-tabs ul {
+    list-style: none;
+    display: flex; 
+    padding: 0;
+    margin: 0;
+    /* FIX: Align the row of tabs to the LEFT */
+    justify-content: flex-start;
+}
+
+.section-tabs li {
+    /* Adjusted padding for a cleaner look in the vertical stack */
+    padding: 0.5rem 1.8rem 1rem 1.8rem; 
+    cursor: pointer;
+    font-size: 1rem;
+    color: #ccc; 
+    transition: color 0.3s;
+    white-space: nowrap; 
+}
+.section-tabs li:hover {
+    color: #fff;
+}
+.section-tabs li.active {
+    color: #00bcd4; 
+    border-bottom: 3px solid #00bcd4;
+    font-weight: 600;
+}
+
+/* ... (Keep the rest of your CSS, including the Responsive block, the same) ... */
+
+
+/* ------------------------------------- */
+/* Main Content below the tabs - UPDATED FOR BACKGROUND IMAGE */
+/* ------------------------------------- */
+
+.main-content {
+    background: #0b0b0b; 
+    padding-top: 3rem; 
+    padding-bottom: 3rem;
+
+    /* FIX: Add background image properties */
+    background-image: url('C:\Task\interview-task\public\Features.jpg'); /* REPLACE with your image path */
+    background-size: cover; /* Covers the entire area */
+    background-position: center; /* Centers the image */
+    background-repeat: no-repeat; /* Prevents repetition */
+    background-attachment: fixed; /* (Optional) Makes it parallax-like */
+    position: relative; /* Needed for the overlay below */
+    z-index: 1; /* Ensures content is above image but below overlay */
+}
+
+/* Optional: Add an overlay to make text more readable */
+.main-content::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6); /* Adjust opacity as needed */
+    z-index: 2; /* Ensures overlay is above image but below text */
+}
+
+/* Ensure content is above the pseudo-element overlay */
+.main-content .container {
+    position: relative;
+    z-index: 3; 
+}
+
+
+/* This is the main descriptive paragraph under the sub-nav */
+.description-text {
+    color: #ccc;
+    margin-bottom: 3rem;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    text-align: left; 
+}
+
+
+/* List Styling (for ransomware features and environments) - UPDATED SELECTORS */
+.feature-list,
+.environment-list,
+.deployment-list, /* ADDED */
+.support-list /* ADDED */ {
+    list-style: none; /* Remove default bullets */
+    padding-left: 0;
+    margin-top: 1rem;
+}
+
+.feature-list li,
+.environment-list li,
+.deployment-list li, /* ADDED */
+.support-list li /* ADDED */ {
+    font-size: 1rem;
+    color: #ccc;
+    line-height: 1.8;
+    margin-bottom: 0.5rem;
+    /* Custom bullet point styling (a simple circle or dot) */
+    position: relative;
+    padding-left: 1.5rem; 
+}
+
+.feature-list li::before,
+.environment-list li::before,
+.deployment-list li::before, /* ADDED */
+.support-list li::before /* ADDED */ {
+    content: "•"; /* Custom bullet character */
+    color: #00bcd4; /* Your accent color */
+    font-weight: bold;
+    display: inline-block;
+    width: 1em;
+    margin-left: -1em;
+    position: absolute;
+    left: 0;
+}
+/* ------------------------------------- */
+/* Protection Section (Alternating Text/Image Blocks) - FINAL CONSOLIDATED CSS */
+/* ------------------------------------- */
+
+.protection {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+    background: #0b0b0b; 
+}
+
+.protection-block {
+    display: flex;
+    align-items: center;
+    margin-bottom: 5rem; 
+    /* All blocks are now Text Left, Image Right by default */
+    flex-direction: row; 
+    justify-content: space-between;
+    gap: 4rem; 
+}
+
+/* --- REMOVED: The unnecessary/obsolete .protection-block.reverse rule --- */
+
+.protection-block img {
+    width: 100%;
+    max-width: 500px; 
+    border-radius: 10px;
+    object-fit: contain; 
+    /* Ensures image doesn't shrink text too much */
+    flex-shrink: 0; 
+}
+
+.protection-text {
+    flex-grow: 1; 
+}
+
+.protection-text h2 {
+    font-size: 2rem;
+    color: #fff;
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+}
+
+.protection-text p {
+    font-size: 1rem;
+    color: #aaa;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+}
+
+.protection-text ul {
+    /* Style for feature lists */
+    list-style: none;
+    padding-left: 0;
+    margin-top: 0;
+}
+
+.protection-text ul li {
+    color: #ccc;
+    font-size: 1rem;
+    line-height: 1.8;
+    position: relative;
+    padding-left: 1.5em;
+}
+
+.protection-text ul li::before {
+    content: "•"; /* Use a dot or another icon */
+    color: #00bfff; /* Accent color for the bullet */
+    font-weight: bold;
+    display: inline-block;
+    width: 1em;
+    margin-left: -1em;
+}
+
+/* ------------------------------------- */
+/* Responsive Update for Protection Section (Ensure stacking works) */
+/* ------------------------------------- */
+
+@media (max-width: 992px) {
+    .protection-block {
+        /* Stack elements vertically */
+        flex-direction: column;
+        gap: 2rem;
+        margin-bottom: 4rem;
+        text-align: center; /* Center text content */
+    }
+
+    .protection-block img {
+        /* On mobile, place image on top */
+        order: -1; 
+        max-width: 100%;
+    }
+    
+    .protection-text {
+        text-align: left; /* Keep feature lists left-aligned even if the header is centered */
+    }
+    
+    .protection-text h2 {
+        text-align: center;
+    }
+
+    /* Adjust list alignment for mobile */
+    .protection-text ul {
+        padding-left: 1.5em; /* Add padding back for list items */
+        text-align: left;
+        margin: 0 auto; /* Center the entire list block */
+        max-width: 500px; 
+    }
+    
+    .protection-text ul li {
+        padding-left: 0;
+    }
+    
+    .protection-text ul li::before {
+        margin-left: -1.5em;
+    }
+}
+/* ------------------------------------- */
+/* Related Articles Section */
+/* ------------------------------------- */
+
+.related-articles-section {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+    background: #0b0b0b; /* Assuming same background as main content */
+    text-align: center;
+}
+
+.related-articles-section h2 {
+    font-size: 2.2rem;
+    color: #fff;
+    margin-bottom: 3rem;
+    font-weight: 700;
+}
+
+.article-grid {
+    display: grid;
+    /* 4 columns on large screens, responsive down to 1 */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.article-card {
+    background: #1e1e1e; /* Dark background for the card */
+    border-radius: 10px;
+    overflow: hidden; /* Ensures image corners are rounded */
+    text-align: left;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+.article-card:hover {
+    transform: translateY(-5px); /* Subtle lift effect on hover */
+}
+
+.article-img-wrapper {
+    position: relative;
+    /* Creates an aspect ratio for the image area */
+    padding-top: 60%; /* 100/60 is a common aspect ratio for cards */
+    overflow: hidden;
+}
+
+.article-img-wrapper img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures the image fills the space */
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+.article-content {
+    padding: 1rem;
+}
+
+.article-content h4 {
+    font-size: 1.1rem;
+    color: #fff;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.article-excerpt {
+    font-size: 0.9rem;
+    color: #aaa;
+    margin-bottom: 1rem;
+    line-height: 1.4;
+    height: 38px; /* Limit text to approximately two lines */
+    overflow: hidden;
+}
+
+/* Button style adjustment for the card (btn-secondary) */
+.article-content .btn-secondary {
+    background: none;
+    border: 1px solid #00bcd4; /* Accent color border */
+    color: #00bcd4;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s;
+}
+
+.article-content .btn-secondary:hover {
+    background: #00bcd4;
+    color: #1e1e1e;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    .article-grid {
+        grid-template-columns: 1fr; /* Single column on phones */
+    }
+}
+/* ------------------------------------- */
+/* Newsletter Subscription Section - FINAL CONSOLIDATED CSS */
+/* ------------------------------------- */
+
+.newsletter-section {
+    padding-top: 4rem; 
+    padding-bottom: 4rem;
+    
+    /* ADDED: Background Image Styles */
+    background-image: url('/path/to/your/background-image.jpg'), linear-gradient(to bottom, #0b0b0b, #0b0b0b); /* Use your image path and a dark fallback/overlay */
+    background-size: cover;
+    background-position: center;
+    background-blend-mode: overlay; /* Helps maintain text contrast */
+}
+
+.newsletter-content-wrapper {
+    display: flex;
+    align-items: center;
+    /* Layout: Text/Form (Left) and Image (Right) */
+    justify-content: space-between; 
+    gap: 1.5rem; /* Tighter gap */
+}
+
+/* LEFT SIDE: Text and Form */
+.newsletter-text-and-form {
+    flex: 1; 
+    max-width: 750px; 
+    text-align: left;
+}
+
+.newsletter-headline {
+    font-size: 2.2rem;
+    color: #fff;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.newsletter-description {
+    font-size: 1rem;
+    color: #aaa;
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+}
+
+.newsletter-form {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.email-label {
+    font-size: 0.9rem;
+    color: #ccc;
+    margin-bottom: 0.25rem;
+}
+
+.required-star {
+    color: #00bcd4; 
+}
+
+.input-group {
+    display: flex;
+    width: 100%;
+    max-width: 500px; 
+    background: #1e1e1e; /* Dark background for the input container */
+    border-radius: 8px;
+    padding: 5px; 
+}
+
+/* STYLED: Transparent Email Input */
+.email-input {
+    flex-grow: 1;
+    padding: 0.8rem 1rem;
+    border: none;
+    background: transparent; /* Makes input background transparent */
+    color: #eee;
+    font-size: 0.95rem;
+    outline: none;
+}
+
+/* STYLED: Blue Subscribe Button */
+.subscribe-button {
+    background: linear-gradient(to right, #00bfff, #008cff); /* Blue gradient color */
+    border: none;
+    color: #fff; 
+    padding: 0.8rem 1.5rem;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.3s, transform 0.2s;
+}
+
+.subscribe-button:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+/* RIGHT SIDE: Character Image (The "Favicon") - DESKTOP SIZE */
+.newsletter-image-wrapper {
+    flex-shrink: 0;
+    width: 200px; 
+    height: 200px;
+    display: flex;
+    align-items: flex-end; /* Align image to the bottom */
+    justify-content: center;
+}
+
+.newsletter-character-img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+
+/* ------------------------------------- */
+/* Responsive adjustments (For screens 768px and smaller) */
+/* ------------------------------------- */
+
+@media (max-width: 768px) {
+    .newsletter-content-wrapper {
+        flex-direction: column;
+        text-align: center;
+        gap: 2rem;
+    }
+    
+    .newsletter-image-wrapper {
+        order: -1; 
+        width: 120px; 
+        height: 120px;
+        margin-bottom: 1rem;
+    }
+    
+    .newsletter-text-and-form {
+        order: 0; 
+        text-align: center;
+        max-width: 100%;
+    }
+    
+    .newsletter-form {
+        align-items: center;
+    }
+
+    .email-input {
+        /* On mobile, input may not be transparent if input-group background is removed */
+        background: #1e1e1e; 
+    }
+}
+.newsletter-section {
+    padding-top: 4rem; 
+    padding-bottom: 4rem;
+    /* REMOVE OR COMMENT OUT background-image, background-size, etc. if using inline style */
+    /* background-image: url('/path/to/your/background-image.jpg'), linear-gradient(to bottom, #0b0b0b, #0b0b0b); */
+    /* background-size: cover; */
+    /* background-position: center; */
+    /* background-blend-mode: overlay; */
+    background-color: #0b0b0b; /* Keep fallback/base dark color if blend-mode is active */
+}
+
+
+/* ------------------------------------- */
+/* FOOTER SECTION: Main Container */
+/* ------------------------------------- */
+
+.main-footer {
+    width: 100%;
+    /* Dark background for the main content area */
+    background-color: #1a1a1a; 
+    color: #fff;
+    font-family: sans-serif;
+}
+
+
+/* ------------------------------------- */
+/* FOOTER TOP BANNER: "Let's Secure Together" */
+/* ------------------------------------- */
+
+.footer-top-banner {
+    /* Background color from the screenshot */
+    background: #00bcd4; 
+    text-align: center;
+    padding: 4rem 1rem;
+    color: #000;
+}
+
+.footer-top-content {
+    /* Ensures text block stays centered */
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.footer-top-banner h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.footer-tagline {
+    font-size: 1.8rem;
+    font-weight: 400;
+    margin-bottom: 1rem;
+}
+
+.footer-subtext {
+    font-size: 0.9rem;
+    color: #444; /* Darker text for secondary info */
+    margin-bottom: 2rem;
+}
+
+.contact-link-wrapper {
+    /* Wrapper for the arrow circle */
+    display: inline-block;
+}
+
+.contact-arrow-circle {
+    /* Styles for the white circle and arrow */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #fff;
+    cursor: pointer;
+}
+
+.contact-arrow {
+    color: #000;
+    font-size: 1rem;
+}
+
+
+/* ------------------------------------- */
+/* FOOTER MAIN CONTENT: Links Grid */
+/* ------------------------------------- */
+
+.footer-main-content {
+    padding: 3rem 0;
+}
+
+.footer-grid {
+    display: grid;
+    /* Creating columns for the main content */
+    grid-template-columns: 2fr repeat(5, 1fr); 
+    gap: 2rem;
+}
+
+.footer-col h5 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 1.2rem;
+}
+
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-col a {
+    color: #aaa;
+    text-decoration: none;
+    font-size: 0.9rem;
+    line-height: 2;
+    transition: color 0.2s;
+}
+
+.footer-col a:hover {
+    color: #00bcd4;
+}
+
+/* Company Column (Newsletter and Name) */
+.company-name {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+}
+
+.subscribe-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 0.5rem;
+}
+
+.subscribe-text {
+    font-size: 0.8rem;
+    color: #aaa;
+    margin-bottom: 1rem;
+}
+
+.footer-subscribe-form {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.footer-email-input {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #444;
+    border-radius: 4px;
+    background-color: #2a2a2a;
+    color: #fff;
+    font-size: 0.9rem;
+    flex-grow: 1;
+}
+
+.footer-submit-btn {
+    background-color: #00bcd4;
+    color: #000;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.footer-submit-btn:hover {
+    background-color: #00a0b3;
+}
+
+
+/* ------------------------------------- */
+/* FOOTER BOTTOM: Copyright and Policy Links */
+/* ------------------------------------- */
+
+.footer-bottom-strip {
+    background-color: #000; /* Pure black strip at the bottom */
+    padding: 1rem 0;
+    border-top: 1px solid #333;
+}
+
+.footer-bottom-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75rem;
+    color: #777;
+}
+
+.policy-links a {
+    color: #777;
+    text-decoration: none;
+    margin-left: 1rem;
+    transition: color 0.2s;
+}
+
+.policy-links a:hover {
+    color: #00bcd4;
+}
+
+
+/* ------------------------------------- */
+/* Responsive Adjustments */
+/* ------------------------------------- */
+
+@media (max-width: 1024px) {
+    /* Adjust grid for tablets/smaller screens */
+    .footer-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .company-col {
+        grid-column: span 3; /* Company/Newsletter takes full width */
+        margin-bottom: 2rem;
+    }
+    .footer-col {
+        min-width: 150px; /* Ensure columns don't shrink too much */
+    }
+}
+
+@media (max-width: 768px) {
+    /* Stack columns on mobile */
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+    .company-col {
+        grid-column: span 1;
+    }
+    .footer-bottom-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    .copyright-left {
+        margin-bottom: 0.5rem;
+    }
+    .policy-links a {
+        margin: 0 0.5rem;
+    }
+}
