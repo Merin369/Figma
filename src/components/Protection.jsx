@@ -23,7 +23,7 @@ export default function Protection() {
               <li>Block Unauthorized Network Sharing</li>
             </ul>
           </div>
-          <img src="public/protectingthread.jpg" alt="Streamlined Interface for Quick and Simple Data Restoration" /> 
+          <img src="/protectingthread.jpg" alt="Streamlined Interface for Quick and Simple Data Restoration" /> 
         </div>
 
 
@@ -31,7 +31,7 @@ export default function Protection() {
         {/* BLOCK 2: Image Left, Text Right (RE-ADDED 'reverse' class) */}
         {/* ------------------------------------- */}
         <div className="protection-block reverse"> 
-          <img src="public/lockthread.jpg" alt="Efficient and Cost-Effective Data Protection" /> 
+          <img src="/lockthread.jpg" alt="Efficient and Cost-Effective Data Protection" /> 
           <div className="protection-text">
             <h2>Efficient, Cost-Effective Data Protection Made Easy</h2>
             {/* ... (rest of Block 2 text) ... */}
@@ -62,14 +62,14 @@ export default function Protection() {
               <li>Network-attached storage</li>
             </ul>
           </div>
-          <img src="/public/savethread.jpg" alt="Keep Your Most Valuable Data Safe" /> 
+          <img src="/savethread.jpg" alt="Keep Your Most Valuable Data Safe" /> 
         </div>
 
         {/* ------------------------------------- */}
         {/* BLOCK 4: Image Left, Text Right (RE-ADDED 'reverse' class) */}
         {/* ------------------------------------- */}
         <div className="protection-block reverse"> 
-          <img src="/public/Protection.jpg" alt="24 Hour Support" /> 
+          <img src="/Protection.jpg" alt="24 Hour Support" /> 
           <div className="protection-text">
             <h2>Asif Firewall: The Trusted Choice for Cyber Protection</h2>
             {/* ... (rest of Block 4 text) ... */}

@@ -2,10 +2,10 @@ import React from "react";
 
 export default function RelatedArticles() {
   const articles = [
-    { title: "How To Protect Threats From Hackers", image: "/public/protectingthread.jpg" },
-    { title: "How To Protect Threats From Hackers", image: "/public/lockthread.jpg" },
-    { title: "How To Protect Threats From Hackers", image: "/public/savethread.jpg" },
-    { title: "How To Protect Threats From Hackers", image: "/public/Protection.jpg" },
+    { title: "How To Protect Threats From Hackers", image: "/protectingthread.jpg" },
+    { title: "How To Protect Threats From Hackers", image: "/lockthread.jpg" },
+    { title: "How To Protect Threats From Hackers", image: "/savethread.jpg" },
+    { title: "How To Protect Threats From Hackers", image: "/Protection.jpg" },
   ];
 
   return (

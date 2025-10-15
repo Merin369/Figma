@@ -3,7 +3,7 @@ import React from "react";
 export default function Subscribe() {
   // Define the background image style here
   const sectionStyle = {
-    backgroundImage: "url('/public/footer.jpg')", // <--- REPLACE THIS PATH
+    backgroundImage: "url('/footer.jpg')", // <--- REPLACE THIS PATH
     backgroundSize: 'cover',
     backgroundPosition: 'center',
     backgroundBlendMode: 'overlay', // This helps maintain text contrast
@@ -43,7 +43,7 @@ export default function Subscribe() {
 
         {/* RIGHT Side: Character Image */}
         <div className="newsletter-image-wrapper">
-          <img src="/public/suit.png" alt="Business person with megaphone" className="newsletter-character-img" />
+          <img src="/suit.png" alt="Business person with megaphone" className="newsletter-character-img" />
         </div>
       </div>
     </section>
