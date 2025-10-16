@@ -4,7 +4,7 @@ export default function Navbar() {
   return (
     <nav className="navbar">
       <div className="container nav-content">
-        <h2 className="logo">Asif Firewall</h2>
+       
         <ul className="nav-links">
           <li>Products</li>
           <li>Support</li>

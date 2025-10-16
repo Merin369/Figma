@@ -1,15 +1,34 @@
 /* Reset */
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body {
-  font-family: "Poppins", sans-serif;
-  background: #0b0b0b;
-  color: #fff;
-  line-height: 1.6;
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
 }
+body {
+    font-family: "Inter", sans-serif;
+    background: #0b0b0b;
+    color: #fff;
+    line-height: 1.6;
+    overflow-x: hidden; /* <-- ADD THIS LINE */
+}
+/* ------------------------------------- */
+/* Central Container Standardization */
+/* ------------------------------------- */
+/* CORE: Universal Horizontal Alignment */
+.container,
+.nav-content {
+    /* 95% width for a small space on left & right */
+    width: 95%;      
+    /* Keeps it centered */
+    margin: 0 auto;
+    /* Set maximum width for large screens */
+    max-width: 1400px; 
+}
+
+
 /* ------------------------------------- */
 /* Navbar - Base Styles (Mobile First) */
 /* ------------------------------------- */
-
 .navbar { 
     background: #000; 
     padding: 1rem 0; 
@@ -19,61 +38,53 @@ body {
     display: flex; 
     justify-content: space-between; 
     align-items: center; 
-    width: 90%; 
-    margin: auto; 
-    max-width: 1200px; /* Optional: Set a max width */
+    /* Max width adjusted for nav-content to keep nav links closer on large screens */
+    max-width: 1200px;
 }
 
 .logo { 
     font-size: 1.5rem; 
     color: #00bcd4; 
-    z-index: 1001; /* Keep logo on top of menu */
+    z-index: 1001;
 }
 
-/* New: Hamburger Icon/Button for Mobile (Assume you'll add this to JSX) */
 .menu-toggle-btn {
     background: none;
     border: none;
     color: #fff;
     font-size: 1.5rem;
     cursor: pointer;
-    display: block; /* Show on mobile */
+    display: block; 
     z-index: 1001;
 }
 
-
 /* ------------------------------------- */
-/* Navigation Menu & Links (Mobile State: Hidden/Stacked) */
+/* Navigation Menu & Links */
 /* ------------------------------------- */
 
-/* This container holds the desktop links and button */
 .nav-menu {
-    /* Initially hidden on mobile */
     display: none; 
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
-    background: #1a1a1a; /* Darker background for menu */
+    background: #1a1a1a; 
     padding-top: 5rem;
     padding-bottom: 1rem;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
     z-index: 1000;
-    
-    /* Center and stack all items */
     flex-direction: column;
     align-items: center;
 }
 
-/* State when menu is active (Toggled via JavaScript) */
 .nav-menu.active {
-    display: flex; /* Shows the menu when JS toggles the 'active' class */
+    display: flex; 
 }
 
 .nav-links { 
     list-style: none; 
     display: flex; 
-    flex-direction: column; /* Stack links vertically on mobile */
+    flex-direction: column; 
     align-items: center;
     gap: 1.5rem; 
     padding: 0;
@@ -84,7 +95,14 @@ body {
     cursor: pointer; 
     font-size: 1.2rem;
     padding: 0.5rem 0;
-    color: #eee;
+    color: #90ee90;
+    text-align: center; 
+    transition: color 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
+
+.nav-links li:hover {
+    color: #fff; 
+    transform: scale(1.05);
 }
 
 .lang-btn { 
@@ -94,70 +112,39 @@ body {
     padding: 0.5rem 1rem; 
     border-radius: 5px; 
     width: fit-content;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
 }
 
-/* ------------------------------------- */
-/* Media Query: Desktop/Tablet View (768px and up) */
-/* ------------------------------------- */
-
-@media (min-width: 768px) {
-    /* Hide the mobile hamburger button */
-    .menu-toggle-btn {
-        display: none;
-    }
-
-    /* Restore the desktop flex layout */
-    .nav-menu {
-        display: flex; 
-        position: static; /* Remove absolute positioning */
-        flex-direction: row; 
-        align-items: center;
-        width: auto; 
-        padding: 0; 
-        background: none; 
-        box-shadow: none;
-        gap: 2rem; /* Space between links and button */
-    }
-
-    .nav-links { 
-        flex-direction: row; /* Horizontal links */
-        margin-bottom: 0;
-    }
+.lang-btn:hover {
+    background-color: #00bcd4;
+    color: #000;
 }
+
 
 /* ------------------------------------- */
 /* Hero Section */
 /* ------------------------------------- */
 
-/* Central container for content width */
-.container { 
-    width: 90%; 
-    margin: auto; 
-}
-
 .hero {
-  min-height: 550px; 
-  height: 60vh; 
-  
-  background: url('/hero.jpg') center/cover no-repeat; 
-  position: relative;
-  color: #fff;
+    min-height: 550px; 
+    height: 60vh; 
+    background: url('/hero.jpg') center/cover no-repeat; 
+    position: relative;
+    color: #fff;
 }
 
 .overlay {
-  background: rgba(0,0,0,0.6);
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  
-  /* Layout for headline and button (Middle-Left Alignment) */
-  display: flex;
-  flex-direction: column; 
-  justify-content: center; /* Vertically centered */
-  align-items: flex-start; /* Aligned left */
-  padding-left: 5%; 
+    background: rgba(0,0,0,0.6);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    
+    display: flex;
+    flex-direction: column; 
+    justify-content: center; 
+    align-items: flex-start; 
 }
 
 .hero-content { 
@@ -169,214 +156,216 @@ body {
     margin-bottom: 1.5rem; 
     max-width: 600px;
 }
+
+/* --- Button Keyframes --- */
+@keyframes attentionPulse {
+    0% { box-shadow: 0 0 0 0 rgba(0, 188, 212, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(0, 188, 212, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(0, 188, 212, 0); }
+}
+@keyframes rotateClick {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+/* ------------------------ */
+
 .btn-primary {
-  background: #00bcd4;
-  border: none;
-  padding: 0.7rem 1.5rem;
-  color: #fff;
-  border-radius: 5px;
-  cursor: pointer;
+    background: #00bcd4;
+    border: none;
+    padding: 0.7rem 1.5rem;
+    color: #fff;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s; 
+}
+
+.btn-primary:hover {
+    background-color: #0097a7;
+    transform: translateY(-2px);
+}
+
+.view-action-btn {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 1.2rem;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem; 
+    padding: 0.5rem 0; 
+    transition: color 0.3s ease;
+}
+
+.view-action-btn .icon-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px; 
+    height: 40px;
+    background-color: #00bcd4; 
+    border: 2px solid #00bcd4; 
+    border-radius: 50%;
+    font-size: 1rem;
+    padding-left: 2px; 
+    transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.1s linear;
+    animation: attentionPulse 2s infinite; 
+}
+
+.view-action-btn:hover {
+    color: #00bcd4; 
+}
+.view-action-btn:hover .icon-wrapper {
+    background-color: #0097a7; 
+    border-color: #0097a7;
+    animation: none;
+}
+
+.view-action-btn:active .icon-wrapper {
+    animation: rotateClick 0.5s linear;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.05); }
+    100% { opacity: 1; transform: scale(1); }
 }
 
 /* ------------------------------------- */
-/* Breadcrumb Space */
+/* Breadcrumb Section - Uniform Text Style */
 /* ------------------------------------- */
 
-/* ------------------------------------- */
-/* Breadcrumb - Base Styles */
-/* ------------------------------------- */
-
-.breadcrumb-space {
-    background: #0b0b0b; 
+.breadcrumb {
+    background: #000000; 
     color: #ccc;
-    padding: 1.5rem 0; 
+    padding: 25px 0; 
     border-bottom: 1px solid #222; 
 }
 
-.breadcrumb-space .container {
-    padding: 0 1rem; /* Added padding for smaller screens */
-    
-    /* ADDED: Flex properties for wrapping on mobile */
-    display: flex;
-    flex-wrap: wrap; 
-}
-
-.breadcrumb-space a,
-.breadcrumb-space span.active,
-.breadcrumb-space span.separator {
-    /* Ensures consistent vertical alignment if wrapping occurs */
+.breadcrumb .crumb,
+.breadcrumb .active-crumb,
+.breadcrumb p > span.crumb + span { 
     align-self: center; 
-    white-space: nowrap; /* Prevent links/text from breaking mid-word */
-    font-size: 0.9rem;
+    white-space: nowrap; 
+    font-size: 1rem; 
+    transition: color 0.3s ease-in-out, box-shadow 0.3s ease-in-out; 
 }
 
-.breadcrumb-space a {
-    color: #bdbdbd;
+.breadcrumb .crumb {
+    color: #bdbdbd; /* Inactive link color (Light Gray) */
     text-decoration: none;
-    transition: color 0.3s;
+    cursor: pointer; 
 }
 
-.breadcrumb-space a:hover {
-    color: #00bcd4;
+/* Apply hover effect to both inactive and active crumbs */
+.breadcrumb .crumb:hover,
+.breadcrumb .active-crumb:hover { 
+    color: #fff; /* White color on hover */
+    box-shadow: 0 1px 0 0 #fff; /* White underline effect on hover */
+    cursor: pointer;
 }
 
-.breadcrumb-space span.separator {
-    /* Reduced margin slightly to save horizontal space */
-    margin: 0 0.3rem; 
-    color: #555;
+.breadcrumb p {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    text-align: left;
 }
 
-.breadcrumb-space span.active {
-    color: #00bcd4;
-    font-weight: 600;
+.breadcrumb .active-crumb {
+    color: #bdbdbd; 
+    font-weight: 400; 
 }
 
 /* ------------------------------------- */
-/* Sub-Navigation (Title Stacked Above Tabs) */
+/* Sub-Navigation (Stacked & Aligned) */
 /* ------------------------------------- */
 
 .hero-sub-nav {
-    background: #1a1a1a; 
+    background: #000000; 
     color: #fff;
     border-bottom: 1px solid #333; 
 }
 
 .hero-sub-nav .container {
-    padding: 0;
+    max-width: 1200px;
 }
 
 .sub-nav-header {
+    padding: 1rem 0; 
     display: flex;
-    /* CHANGE 2: Force stacking on desktop (was 'row' with 'space-between') */
     flex-direction: column; 
-    /* Align all content to the left */
     align-items: flex-start;
-    padding: 1rem 0;
-    width: 90%; 
-    margin: 0 auto;
-}
-/* ------------------------------------- */
-/* Sub-Navigation (Title Stacked Above Tabs) */
-/* ------------------------------------- */
-
-/* NOTE: Assuming the necessary container and header flex styles were defined previously */
-
-/* 1. Title Styling */
-.sub-nav-title {
-    font-size: 1.25rem; 
-    font-weight: 600;
-    color: #fff;
-    margin: 0 0 0.5rem 0; /* Consolidated margin for clean stacking */
-    padding-right: 1rem; 
-    flex-shrink: 0; 
     text-align: left;
 }
 
-/* 2. Tabs Container Styling */
+/* 1. Title Styling (Subtle and Left-Aligned) */
+.sub-nav-title {
+    font-size: 0.9rem; 
+    font-weight: 400; 
+    color: #bdbdbd; 
+    margin: 0 0 0.5rem 0; 
+    flex-shrink: 0; 
+    text-align: left; 
+    text-decoration: none; 
+}
+
+/* 2. Tabs Container */
+.section-tabs {
+    width: 100%; 
+}
+
 .section-tabs ul {
     list-style: none;
     display: flex;
-    padding: 0;
     margin: 0;
     gap: 1.5rem; 
+    padding: 0; 
+    text-align: left;
 }
 
 .section-tabs li {
-    font-size: 1.1rem; 
+    font-size: 1rem; 
     font-weight: 500;
     cursor: pointer;
-    color: #ccc; 
+    color: #fff; 
     padding: 0.5rem 0;
-    transition: color 0.3s, border-bottom 0.3s; 
-    /* Ensures smooth transition from transparent */
+    transition: color 0.3s, border-bottom-color 0.3s, text-shadow 0.3s; 
     border-bottom: 3px solid transparent; 
 }
 
-/* --- ACTIVE TAB STYLING FIX --- */
-
-/* Action: Make the Active Tab (Overview) slightly prominent with white/bold text */
+/* --- CHANGE HERE: Removed the blue color from the active tab --- */
 .section-tabs li.active {
-    color: #fff; /* White color to stand out */
-    font-weight: 600; /* Bold font weight */
-    border-bottom: 3px solid transparent; /* Ensure NO permanent blue line */
+    color: #fff; /* Reverted to white */
+    font-weight: 600; /* Stays bold to show it's active */
 }
 
-/* Action: Apply Blue Hover Effect to ALL tabs, overriding the default or active state colors temporarily */
+/* The hover effect remains unchanged */
 .section-tabs li:hover {
-    color: #00bcd4; /* Blue color on hover */
-    border-bottom: 3px solid #00bcd4; /* Blue underline on hover */
+    color: #00bcd4;
+    border-bottom-color: #00bcd4;
+    text-shadow: 0 0 8px rgba(0, 188, 212, 0.9);
 }
 /* ------------------------------------- */
-/* Responsive Adjustments (Kept for consistency) */
-/* ------------------------------------- */
-
-@media (max-width: 768px) {
-    .sub-nav-header {
-        /* This media query block is now mostly redundant for alignment 
-           since the desktop view is already stacked and left-aligned. 
-           But we keep the padding adjustments. */
-        padding: 1rem 1rem;
-    }
-    
-    .sub-nav-title {
-        font-size: 1.1rem;
-        margin-bottom: 1rem; 
-        padding-right: 0;
-    }
-    
-    .section-tabs {
-        width: 100%; 
-        overflow-x: auto; 
-        -webkit-overflow-scrolling: touch;
-    }
-
-    .section-tabs ul {
-        gap: 1.5rem;
-        justify-content: flex-start;
-        padding-bottom: 5px; 
-    }
-    
-    .section-tabs li {
-        font-size: 1rem;
-        flex-shrink: 0; 
-    }
-}
-
-
-/* ------------------------------------- */
-/* Main Content below the tabs - BACKGROUND IMAGE FIX */
+/* Main Content below the tabs */
 /* ------------------------------------- */
 
 .main-content {
-    /* Use dark background with overlay to make text readable */
     background: #0b0b0b; 
     padding-top: 3rem; 
     padding-bottom: 3rem;
 
-    /* FIX: Corrected image path for deployment */
-    background-image: url('/Features.jpg'); 
-    background-size: cover; 
-    background-position: center; 
-    background-repeat: no-repeat; 
-    background-attachment: fixed; 
-    position: relative; 
-}
-
-/* Overlay using a simple linear-gradient for better text visibility */
-.main-content {
-    /* Apply a slight black gradient overlay on top of the image */
     background-image: 
-        linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), /* Darker overlay */
-        url('/Features.jpg'); /* The image itself */
+        linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+        url('/Features.jpg'); 
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
     background-attachment: fixed;
-    /* Remove redundant background-color if gradient is strong enough */
     background-color: #0b0b0b; 
 }
 
-/* This is the main descriptive paragraph under the sub-nav */
 .description-text {
     color: #ccc;
     margin-bottom: 3rem;
@@ -385,35 +374,33 @@ body {
     text-align: left; 
 }
 
-/* List Styling (for ransomware features and environments) - UPDATED SELECTORS */
 .feature-list,
 .environment-list,
-.deployment-list, /* ADDED */
-.support-list /* ADDED */ {
-    list-style: none; /* Remove default bullets */
-    padding-left: 0;
+.deployment-list, 
+.support-list {
+    list-style: none; 
+    padding-left: 0; 
     margin-top: 1rem;
 }
 
 .feature-list li,
 .environment-list li,
-.deployment-list li, /* ADDED */
-.support-list li /* ADDED */ {
+.deployment-list li, 
+.support-list li {
     font-size: 1rem;
     color: #ccc;
     line-height: 1.8;
     margin-bottom: 0.5rem;
-    /* Custom bullet point styling (a simple circle or dot) */
     position: relative;
     padding-left: 1.5rem; 
 }
 
 .feature-list li::before,
 .environment-list li::before,
-.deployment-list li::before, /* ADDED */
-.support-list li::before /* ADDED */ {
-    content: "•"; /* Custom bullet character */
-    color: #00bcd4; /* Your accent color */
+.deployment-list li::before, 
+.support-list li::before {
+    content: "•"; 
+    color: #00bcd4; 
     font-weight: bold;
     display: inline-block;
     width: 1em;
@@ -421,8 +408,47 @@ body {
     position: absolute;
     left: 0;
 }
+
 /* ------------------------------------- */
-/* Protection Section (Alternating Text/Image Blocks) - FINAL CONSOLIDATED CSS */
+/* Feature Grid Styling (The 3-column layout) */
+/* ------------------------------------- */
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem; 
+    margin-top: 2rem; 
+    padding: 0; 
+}
+
+.feature-card-content {
+    background: #1e1e1e; 
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card-content:hover {
+    transform: translateY(-5px); 
+    box-shadow: 0 8px 20px rgba(0, 188, 212, 0.2); 
+}
+
+.feature-card-content h3 {
+    font-size: 1.3rem;
+    color: #00bcd4; 
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.feature-card-content p {
+    font-size: 1rem;
+    color: #ccc;
+    line-height: 1.6;
+}
+
+/* ------------------------------------- */
+/* Protection Section (Alternating Text/Image Blocks) */
 /* ------------------------------------- */
 
 .protection {
@@ -431,25 +457,28 @@ body {
     background: #0b0b0b; 
 }
 
+/* MOBILE-FIRST: Default to column layout */
 .protection-block {
     display: flex;
     align-items: center;
     margin-bottom: 5rem; 
-    /* All blocks are now Text Left, Image Right by default */
-    flex-direction: row; 
+    flex-direction: column; 
     justify-content: space-between;
-    gap: 4rem; 
+    gap: 2rem; 
 }
-
-/* --- REMOVED: The unnecessary/obsolete .protection-block.reverse rule --- */
 
 .protection-block img {
     width: 100%;
-    max-width: 500px; 
+    max-width: 450px; 
     border-radius: 10px;
     object-fit: contain; 
-    /* Ensures image doesn't shrink text too much */
     flex-shrink: 0; 
+    transition: transform 0.4s ease-in-out;
+    cursor: pointer;
+}
+
+.protection-block img:hover {
+    transform: scale(1.05); 
 }
 
 .protection-text {
@@ -457,86 +486,44 @@ body {
 }
 
 .protection-text h2 {
-    font-size: 2rem;
+    font-size: 2.2rem; 
     color: #fff;
     margin-bottom: 1.5rem;
     font-weight: 700;
 }
 
 .protection-text p {
-    font-size: 1rem;
+    font-size: 1.2rem; 
     color: #aaa;
     line-height: 1.6;
     margin-bottom: 1.5rem;
 }
 
 .protection-text ul {
-    /* Style for feature lists */
     list-style: none;
-    padding-left: 0;
+    padding-left: 0; 
     margin-top: 0;
 }
 
 .protection-text ul li {
     color: #ccc;
-    font-size: 1rem;
+    font-size: 1rem; 
     line-height: 1.8;
     position: relative;
     padding-left: 1.5em;
 }
 
 .protection-text ul li::before {
-    content: "•"; /* Use a dot or another icon */
-    color: #00bfff; /* Accent color for the bullet */
+    content: "•"; 
+    color: #00bfff; 
     font-weight: bold;
     display: inline-block;
     width: 1em;
     margin-left: -1em;
+    position: absolute;
+    left: 0;
 }
 
-/* ------------------------------------- */
-/* Responsive Update for Protection Section (Ensure stacking works) */
-/* ------------------------------------- */
-
-@media (max-width: 992px) {
-    .protection-block {
-        /* Stack elements vertically */
-        flex-direction: column;
-        gap: 2rem;
-        margin-bottom: 4rem;
-        text-align: center; /* Center text content */
-    }
-
-    .protection-block img {
-        /* On mobile, place image on top */
-        order: -1; 
-        max-width: 100%;
-    }
-    
-    .protection-text {
-        text-align: left; /* Keep feature lists left-aligned even if the header is centered */
-    }
-    
-    .protection-text h2 {
-        text-align: center;
-    }
-
-    /* Adjust list alignment for mobile */
-    .protection-text ul {
-        padding-left: 1.5em; /* Add padding back for list items */
-        text-align: left;
-        margin: 0 auto; /* Center the entire list block */
-        max-width: 500px; 
-    }
-    
-    .protection-text ul li {
-        padding-left: 0;
-    }
-    
-    .protection-text ul li::before {
-        margin-left: -1.5em;
-    }
-}
 /* ------------------------------------- */
 /* Related Articles Section */
 /* ------------------------------------- */
@@ -544,7 +531,7 @@ body {
 .related-articles-section {
     padding-top: 4rem;
     padding-bottom: 4rem;
-    background: #0b0b0b; /* Assuming same background as main content */
+    background: #0b0b0b; 
     text-align: center;
 }
 
@@ -557,113 +544,139 @@ body {
 
 .article-grid {
     display: grid;
-    /* 4 columns on large screens, responsive down to 1 */
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: 1.5rem;
+    padding: 0; 
 }
 
 .article-card {
-    background: #1e1e1e; /* Dark background for the card */
+    background: #1e1e1e;
     border-radius: 10px;
-    overflow: hidden; /* Ensures image corners are rounded */
+    overflow: hidden; 
     text-align: left;
-    transition: transform 0.3s ease;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
     cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4); 
+    max-width: 300px; 
+    margin: 0 auto; 
 }
 
 .article-card:hover {
-    transform: translateY(-5px); /* Subtle lift effect on hover */
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.6);
 }
 
 .article-img-wrapper {
     position: relative;
-    /* Creates an aspect ratio for the image area */
-    padding-top: 60%; /* 100/60 is a common aspect ratio for cards */
-    overflow: hidden;
-}
-
-.article-img-wrapper img {
-    position: absolute;
-    top: 0;
-    left: 0;
+    height: 210px; 
     width: 100%;
-    height: 100%;
-    object-fit: cover; /* Ensures the image fills the space */
+    padding: 0; 
+    background: #1e1e1e;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
     border-top-left-radius: 10px;
     border-top-right-radius: 10px;
 }
 
+.article-img-wrapper img {
+    position: relative; 
+    width: 90%; 
+    height: 90%; 
+    object-fit: cover; 
+    display: block; 
+    border-radius: 5px; 
+    top: initial; 
+    left: initial; 
+    transform: none; 
+}
+
 .article-content {
-    padding: 1rem;
+    padding: 1rem 1rem 1.5rem 1rem; 
 }
 
 .article-content h4 {
-    font-size: 1.1rem;
+    font-size: 1.5rem; 
     color: #fff;
-    margin-bottom: 0.5rem;
-    font-weight: 600;
+    margin-bottom: 0.5rem; 
+    font-weight: 800; 
+    line-height: 1.3; 
 }
 
 .article-excerpt {
-    font-size: 0.9rem;
-    color: #aaa;
-    margin-bottom: 1rem;
-    line-height: 1.4;
-    height: 38px; /* Limit text to approximately two lines */
+    font-size: 1rem; 
+    color: #bbb; 
+    margin-bottom: 1rem; 
+    line-height: 1.5;
+    height: 3em; 
     overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2; 
+    -webkit-box-orient: vertical;
 }
 
-/* Button style adjustment for the card (btn-secondary) */
-.article-content .btn-secondary {
-    background: none;
-    border: 1px solid #00bcd4; /* Accent color border */
-    color: #00bcd4;
-    padding: 0.5rem 1rem;
+.article-content .btn-gradient {
+    background: linear-gradient(to right, #00c6ff, #517fff); 
+    border: none; 
+    color: #fff;
+    padding: 0.6rem 1.4rem; 
     border-radius: 5px;
-    font-size: 0.9rem;
+    font-size: 0.9rem; 
     cursor: pointer;
-    transition: background 0.3s, color 0.3s;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: inline-block; 
+    text-decoration: none; 
+    font-weight: 600;
 }
 
-.article-content .btn-secondary:hover {
-    background: #00bcd4;
-    color: #1e1e1e;
+.article-content .btn-gradient:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 198, 255, 0.4); 
 }
 
-/* Responsive adjustments */
-@media (max-width: 600px) {
-    .article-grid {
-        grid-template-columns: 1fr; /* Single column on phones */
-    }
-}
 /* ------------------------------------- */
-/* Newsletter Subscription Section - FINAL CONSOLIDATED CSS */
+/* KEYFRAMES */
+/* ------------------------------------- */
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+@keyframes slide {
+    0% { transform: translateX(10px); }
+    50% { transform: translateX(-10px); }
+    100% { transform: translateX(10px); }
+}
+
+/* ------------------------------------- */
+/* Newsletter Subscription Section */
 /* ------------------------------------- */
 
 .newsletter-section {
     padding-top: 4rem; 
     padding-bottom: 4rem;
-    
-    /* ADDED: Background Image Styles */
-    background-image: url('/path/to/your/background-image.jpg'), linear-gradient(to bottom, #0b0b0b, #0b0b0b); /* Use your image path and a dark fallback/overlay */
-    background-size: cover;
-    background-position: center;
-    background-blend-mode: overlay; /* Helps maintain text contrast */
+    background-color: #0b0b0b; 
 }
 
+/* MOBILE-FIRST: Default to column layout */
 .newsletter-content-wrapper {
     display: flex;
     align-items: center;
-    /* Layout: Text/Form (Left) and Image (Right) */
     justify-content: space-between; 
-    gap: 1.5rem; /* Tighter gap */
+    gap: 2rem; 
+    flex-direction: column;
+    text-align: center;
 }
 
 /* LEFT SIDE: Text and Form */
 .newsletter-text-and-form {
     flex: 1; 
-    max-width: 750px; 
-    text-align: left;
+    max-width: 100%; 
+    text-align: center;
+    order: 0;
 }
 
 .newsletter-headline {
@@ -684,7 +697,7 @@ body {
 .newsletter-form {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
 }
 
 .email-label {
@@ -701,25 +714,35 @@ body {
     display: flex;
     width: 100%;
     max-width: 500px; 
-    background: #1e1e1e; /* Dark background for the input container */
+    background: #1e1e1e; 
     border-radius: 8px;
     padding: 5px; 
+    border: 2px solid transparent; 
+    transition: border-color 0.3s, box-shadow 0.3s;
 }
 
-/* STYLED: Transparent Email Input */
+.input-group:focus-within {
+    border-color: #00bcd4;
+    box-shadow: 0 0 0 2px rgba(0, 188, 212, 0.5);
+}
+
 .email-input {
     flex-grow: 1;
     padding: 0.8rem 1rem;
     border: none;
-    background: transparent; /* Makes input background transparent */
+    background: transparent; 
     color: #eee;
     font-size: 0.95rem;
     outline: none;
+    transition: color 0.3s; 
 }
 
-/* STYLED: Blue Subscribe Button */
+.email-input:focus {
+    color: #fff;
+}
+
 .subscribe-button {
-    background: linear-gradient(to right, #00bfff, #008cff); /* Blue gradient color */
+    background: linear-gradient(to right, #00bfff, #008cff); 
     border: none;
     color: #fff; 
     padding: 0.8rem 1.5rem;
@@ -735,65 +758,23 @@ body {
     transform: translateY(-1px);
 }
 
-/* RIGHT SIDE: Character Image (The "Favicon") - DESKTOP SIZE */
+/* RIGHT SIDE: Character Image - MOBILE SIZE */
 .newsletter-image-wrapper {
     flex-shrink: 0;
-    width: 200px; 
-    height: 200px;
+    width: 120px; 
+    height: 120px;
     display: flex;
-    align-items: flex-end; /* Align image to the bottom */
+    align-items: flex-end; 
     justify-content: center;
+    order: -1;
+    margin-bottom: 1rem;
 }
 
 .newsletter-character-img {
     max-width: 100%;
     max-height: 100%;
     object-fit: contain;
-}
-
-
-/* ------------------------------------- */
-/* Responsive adjustments (For screens 768px and smaller) */
-/* ------------------------------------- */
-
-@media (max-width: 768px) {
-    .newsletter-content-wrapper {
-        flex-direction: column;
-        text-align: center;
-        gap: 2rem;
-    }
-    
-    .newsletter-image-wrapper {
-        order: -1; 
-        width: 120px; 
-        height: 120px;
-        margin-bottom: 1rem;
-    }
-    
-    .newsletter-text-and-form {
-        order: 0; 
-        text-align: center;
-        max-width: 100%;
-    }
-    
-    .newsletter-form {
-        align-items: center;
-    }
-
-    .email-input {
-        /* On mobile, input may not be transparent if input-group background is removed */
-        background: #1e1e1e; 
-    }
-}
-.newsletter-section {
-    padding-top: 4rem; 
-    padding-bottom: 4rem;
-    /* REMOVE OR COMMENT OUT background-image, background-size, etc. if using inline style */
-    /* background-image: url('/path/to/your/background-image.jpg'), linear-gradient(to bottom, #0b0b0b, #0b0b0b); */
-    /* background-size: cover; */
-    /* background-position: center; */
-    /* background-blend-mode: overlay; */
-    background-color: #0b0b0b; /* Keep fallback/base dark color if blend-mode is active */
+    animation: slide 4s ease-in-out infinite; 
 }
 
 
@@ -803,69 +784,20 @@ body {
 
 .main-footer {
     width: 100%;
-    /* Dark background for the main content area */
     background-color: #1a1a1a; 
     color: #fff;
     font-family: sans-serif;
 }
-
 
 /* ------------------------------------- */
 /* FOOTER TOP BANNER: "Let's Secure Together" */
 /* ------------------------------------- */
 
 .footer-top-banner {
-    /* Background color from the screenshot */
     background: #00bcd4; 
     text-align: center;
     padding: 4rem 1rem;
     color: #000;
-}
-
-.footer-top-content {
-    /* Ensures text block stays centered */
-    max-width: 600px;
-    margin: 0 auto;
-}
-
-.footer-top-banner h2 {
-    font-size: 2.5rem;
-    font-weight: 700;
-    margin-bottom: 0.5rem;
-}
-
-.footer-tagline {
-    font-size: 1.8rem;
-    font-weight: 400;
-    margin-bottom: 1rem;
-}
-
-.footer-subtext {
-    font-size: 0.9rem;
-    color: #444; /* Darker text for secondary info */
-    margin-bottom: 2rem;
-}
-
-.contact-link-wrapper {
-    /* Wrapper for the arrow circle */
-    display: inline-block;
-}
-
-.contact-arrow-circle {
-    /* Styles for the white circle and arrow */
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background-color: #fff;
-    cursor: pointer;
-}
-
-.contact-arrow {
-    color: #000;
-    font-size: 1rem;
 }
 
 
@@ -877,10 +809,10 @@ body {
     padding: 3rem 0;
 }
 
+/* MOBILE-FIRST: Default to single column */
 .footer-grid {
     display: grid;
-    /* Creating columns for the main content */
-    grid-template-columns: 2fr repeat(5, 1fr); 
+    grid-template-columns: 1fr; 
     gap: 2rem;
 }
 
@@ -909,121 +841,136 @@ body {
     color: #00bcd4;
 }
 
-/* Company Column (Newsletter and Name) */
-.company-name {
-    font-size: 1.2rem;
-    font-weight: 700;
-    margin-bottom: 2rem;
-}
-
-.subscribe-title {
-    font-size: 1rem;
-    font-weight: 600;
-    color: #fff;
-    margin-bottom: 0.5rem;
-}
-
-.subscribe-text {
-    font-size: 0.8rem;
-    color: #aaa;
-    margin-bottom: 1rem;
-}
-
-.footer-subscribe-form {
-    display: flex;
-    gap: 0.5rem;
-}
-
-.footer-email-input {
-    padding: 0.5rem 0.75rem;
-    border: 1px solid #444;
-    border-radius: 4px;
-    background-color: #2a2a2a;
-    color: #fff;
-    font-size: 0.9rem;
-    flex-grow: 1;
-}
-
-.footer-submit-btn {
-    background-color: #00bcd4;
-    color: #000;
-    border: none;
-    padding: 0.5rem 1rem;
-    border-radius: 4px;
-    font-size: 0.9rem;
-    cursor: pointer;
-    transition: background-color 0.2s;
-}
-
-.footer-submit-btn:hover {
-    background-color: #00a0b3;
-}
-
-
 /* ------------------------------------- */
 /* FOOTER BOTTOM: Copyright and Policy Links */
 /* ------------------------------------- */
 
 .footer-bottom-strip {
-    background-color: #000; /* Pure black strip at the bottom */
+    background-color: #000; 
     padding: 1rem 0;
     border-top: 1px solid #333;
 }
 
+/* MOBILE-FIRST: Default to stacked/column layout */
 .footer-bottom-content {
     display: flex;
     justify-content: space-between;
     align-items: center;
     font-size: 0.75rem;
     color: #777;
+    flex-direction: column;
+    text-align: center;
+}
+
+.copyright-left {
+    margin-bottom: 0.5rem;
 }
 
 .policy-links a {
     color: #777;
     text-decoration: none;
-    margin-left: 1rem;
-    transition: color 0.2s;
+    margin: 0 0.5rem;
+    transition: color 0.2s, transform 0.2s;
 }
 
 .policy-links a:hover {
     color: #00bcd4;
+    transform: translateX(3px);
 }
 
 
 /* ------------------------------------- */
-/* Responsive Adjustments */
+/* Media Query: Desktop/Tablet View (768px and up) */
 /* ------------------------------------- */
 
-@media (max-width: 1024px) {
-    /* Adjust grid for tablets/smaller screens */
-    .footer-grid {
-        grid-template-columns: repeat(3, 1fr);
+@media (min-width: 768px) {
+    .menu-toggle-btn {
+        display: none;
     }
-    .company-col {
-        grid-column: span 3; /* Company/Newsletter takes full width */
-        margin-bottom: 2rem;
-    }
-    .footer-col {
-        min-width: 150px; /* Ensure columns don't shrink too much */
-    }
-}
 
-@media (max-width: 768px) {
-    /* Stack columns on mobile */
-    .footer-grid {
-        grid-template-columns: 1fr;
+    .nav-menu {
+        display: flex; 
+        position: static; 
+        flex-direction: row; 
+        align-items: center;
+        width: auto; 
+        padding: 0; 
+        background: none; 
+        box-shadow: none;
+        flex-grow: 1; 
+        justify-content: center; 
+        gap: 2rem; 
     }
-    .company-col {
-        grid-column: span 1;
+
+    .nav-links { 
+        flex-direction: row; 
+        margin-bottom: 0;
+        justify-content: center; 
+        flex-grow: 1; 
+    }
+    
+    .lang-btn {
+        margin-left: auto;
+    }
+    
+    /* Protection Block on desktop should be row-based */
+    .protection-block {
+        flex-direction: row; 
+        gap: 4rem;
+    }
+
+    /* Newsletter Section on desktop */
+    .newsletter-content-wrapper {
+        flex-direction: row;
+        text-align: left;
+    }
+    .newsletter-text-and-form {
+        text-align: left;
+        max-width: 750px;
+        order: 0;
+    }
+    .newsletter-form {
+        align-items: flex-start;
+    }
+    .newsletter-image-wrapper {
+        order: 1;
+        width: 200px;
+        height: 200px;
+        margin-bottom: 0;
+    }
+
+    /* Footer on desktop */
+    .footer-grid {
+        grid-template-columns: 2fr repeat(5, 1fr);
     }
     .footer-bottom-content {
-        flex-direction: column;
-        text-align: center;
+        flex-direction: row;
     }
     .copyright-left {
-        margin-bottom: 0.5rem;
+        margin-bottom: 0;
     }
     .policy-links a {
-        margin: 0 0.5rem;
+        margin-left: 1rem;
+        margin-right: 0;
+    }
+}
+
+/* ------------------------------------- */
+/* Media Query: Small Mobile View (600px and down) */
+/* ------------------------------------- */
+
+/* Responsive adjustments for very small screens */
+@media (max-width: 600px) {
+    .article-grid {
+        grid-template-columns: 1fr; 
+    }
+    .article-card {
+        max-width: 300px; 
+    }
+    .article-content .btn-gradient {
+        width: 100%; 
+    }
+    .feature-grid {
+        grid-template-columns: 1fr;
     }
 }

@@ -3,18 +3,27 @@
 import React from "react";
 
 export default function Hero() {
-  return (
-    // The main hero section class will handle the background image via CSS
-    <section className="hero">
-      
-      {/* 1. Main Hero Image/Overlay Area (Top Section) */}
-      <div className="overlay">
-        <div className="hero-content">
-          <h1>Reduce Disruptions And Safeguard Data</h1>
-          <button className="btn-primary">▶ View in Action</button>
-        </div>
-      </div>
-      
-    </section>
-  );
+  return (
+    <section className="hero">
+      
+      {/* 1. Main Hero Image/Overlay Area (Top Section) */}
+      <div className="overlay">
+        {/* Container for content */}
+        <div className="container"> 
+          <div className="hero-content">
+            <h1>Reduce Disruptions And Safeguard Data</h1>
+            
+            <button 
+              className="view-action-btn"
+              // Note: onClick has been removed since the state/modal is gone.
+            >
+              <span className="icon-wrapper">▶</span> View in Action
+            </button> 
+
+          </div>
+        </div>
+      </div>
+      
+    </section>
+  );
 }
